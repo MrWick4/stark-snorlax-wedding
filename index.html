@@ -109,13 +109,12 @@ h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:16px}
 .krows dd small{display:block;margin-top:4px;font-family:var(--sans);font-size:.9rem;line-height:1.5;color:var(--muted)}
 .kmap{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--red)}
 .knote{margin:18px 0 0;font-size:.9rem;color:var(--muted)}
-.faq{margin-top:36px}
-.faq details{border-bottom:1px solid #e6d3b8}
-.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.1rem;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--red);transition:transform .25s}
-.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq p{margin:0 0 20px;color:var(--muted);max-width:52ch}
+.venue{text-align:center}
+.venue-card{max-width:680px;margin:34px auto 0;padding:34px 28px;border:1px solid rgba(156,28,52,.22);background:rgba(255,255,255,.42);box-shadow:0 14px 40px rgba(68,20,25,.07)}
+.venue-card h3{margin:0 0 8px;font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.2rem);font-weight:500;color:var(--red)}
+.venue-card p{margin:0 auto;color:var(--muted);line-height:1.7;max-width:48ch}
+.venue-link{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid var(--gold);background:var(--wine);color:var(--pale);text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
+.venue-link:hover{transform:translateY(-2px);background:var(--red)}
 .rsvp{text-align:center}
 .rsvp .lead{margin:0 auto}
 .soon{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:99px;background:var(--gold);color:var(--wine);font-weight:600}
@@ -242,20 +241,6 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
     </div>
   </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <p class="k rv">Good to know</p>
-      <h2 class="rv d1">Common questions</h2>
-      <div class="faq rv d2">
-        <details><summary>Where is the wedding?</summary><p>All events are at The Udaibagh Resort, Opp Hindustan Zinc Smelter, Cross Roads, near Debari, Debari, Rajasthan 313024.</p></details>
-        <details><summary>What time does each day start?</summary><p>Day one begins with Pithi at 9:00 am. Tap Details on any event for exact timings.</p></details>
-        <details><summary>What should I wear?</summary><p>Dress code details will follow.</p></details>
-        <details><summary>Can I bring a guest?</summary><p>Guest details will be shared with your invitation.</p></details>
-        <details><summary>How do I RSVP?</summary><p>RSVP will open on this page. We’ll let you know when it’s ready.</p></details>
-      </div>
-    </div>
-  </section>
-
   <section class="dark rsvp" id="rsvp">
     <div class="wrap">
       <p class="k rv">RSVP</p>
@@ -265,11 +250,23 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
     </div>
   </section>
 
+  <section class="venue" id="venue">
+    <div class="wrap">
+      <p class="k rv">The celebration</p>
+      <h2 class="rv d1">Where we’ll meet</h2>
+      <div class="venue-card rv d2">
+        <h3>The Udaibagh Resort</h3>
+        <p>Opp Hindustan Zinc Smelter, Cross Roads, near Debari,<br>Debari, Rajasthan 313024, India</p>
+        <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Udaibagh+Resort+Debari+Rajasthan" target="_blank" rel="noopener">Get directions ↗</a>
+      </div>
+    </div>
+  </section>
+
   <footer><b>Stark & Snorlax</b>1 June 2027 · The Udaibagh Resort, Debari</footer>
 
   <button class="music" id="music" aria-pressed="false">♪ Sound off</button>
   <nav class="bar" id="bar" aria-label="Quick links">
-    <a href="#dates">Dates</a><a href="#faq">Questions</a><a href="#rsvp" class="p">RSVP</a>
+    <a href="#dates">Dates</a><a href="#venue">Venue</a><a href="#rsvp" class="p">RSVP</a>
   </nav>
 </div>
 
