@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d39">
+<title>Stark & Snorlax | Wedding Invitation</title>
+<style>
+:root{--navy:#101d39;--blue:#1d3763;--gold:#b89a63;--ivory:#f6f0e5;--ink:#24304a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--ivory);font-family:Georgia,'Times New Roman',serif}button{font:inherit}
+.ticker{position:fixed;top:0;z-index:5;width:100%;overflow:hidden;background:#b89a63;color:#172442;padding:9px 0;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}.ticker span{display:inline-block;min-width:200%;animation:marquee 25s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+.hero{min-height:100svh;display:grid;place-items:center;padding:80px 20px 50px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#294879 0,#172b4e 42%,#0c1730 100%)}
+.hero:before,.hero:after{content:"";position:absolute;width:70vw;height:70vw;border:1px solid #b89a6340;border-radius:50%;pointer-events:none}.hero:after{width:88vw;height:88vw}
+.envelope-wrap{position:relative;z-index:1;text-align:center;max-width:620px;width:100%}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#d4bd8e}.envelope{margin:34px auto 25px;width:min(82vw,440px);height:275px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 30px #0008);transition:transform .6s}.envelope:hover{transform:translateY(-5px)}.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#294a7d,#14294e);border:1px solid #c0a46c;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#203d6c,#102344);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-bottom:1px solid #c0a46c}.env-flap{position:absolute;inset:0;background:linear-gradient(150deg,#35588a,#1a3158);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform 1s;z-index:2}.seal{position:absolute;z-index:3;left:50%;top:57%;transform:translate(-50%,-50%);width:57px;height:57px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e4cc94,#96713b 65%,#5f4728);color:#fff0c9;border:2px solid #dfc58e;box-shadow:0 3px 12px #0007;font-size:23px;transition:opacity .3s}.names{position:absolute;z-index:1;left:0;right:0;top:31%;color:#f2d99e;font-size:clamp(22px,5vw,34px);letter-spacing:.07em;text-shadow:0 0 9px #f4d68a,0 0 20px #b88e45}.opened .env-flap{transform:rotateX(180deg)}.opened .seal{opacity:0}.opened{transform:translateY(-10px)}.hint{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d8c69f}.gold{color:#d7bd83}.intro{padding:100px 24px;text-align:center;background:var(--ivory);color:var(--ink)}.intro h1{font-size:clamp(34px,7vw,64px);font-weight:400;margin:12px 0}.intro .date{font:13px Arial,sans-serif;letter-spacing:.3em;color:#927647}.ornament{color:#ad905a;letter-spacing:.5em}.section{padding:90px 22px;max-width:1050px;margin:auto;text-align:center}.section h2{font-size:clamp(30px,5vw,48px);font-weight:400;margin:10px 0 38px}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}.day{border:1px solid #b89a6380;padding:28px 24px;background:linear-gradient(145deg,#1c3155,#132342);min-height:220px}.day small{font:10px Arial,sans-serif;letter-spacing:.22em;color:#d4bd8e}.day h3{font-size:26px;font-weight:400;margin:18px 0 8px}.day p{font:13px/1.7 Arial,sans-serif;color:#d7d9df}.art{margin:45px auto 0;max-width:580px;border:1px solid #b89a6380;padding:24px;background:linear-gradient(135deg,#243e68,#101d39)}.couple{height:180px;display:flex;justify-content:center;align-items:end;gap:15px;position:relative}.person{width:90px;height:140px;position:relative}.head{position:absolute;top:0;left:27px;width:38px;height:43px;border-radius:48% 48% 45% 45%;background:#bd896a;border:3px solid #392b31}.hair{position:absolute;top:-5px;left:23px;width:46px;height:25px;border-radius:50% 50% 20% 20%;background:#211b22;z-index:1}.body{position:absolute;bottom:0;left:5px;width:80px;height:100px;border-radius:45% 45% 0 0;background:linear-gradient(90deg,#d0b16e,#8f6d3e);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.person.two .body{background:linear-gradient(90deg,#a7b7d0,#4b648e)}.person.two .hair{height:35px;border-radius:50% 50% 25% 25%}.footer{text-align:center;padding:55px 20px 75px;background:#0a1428;color:#d4bd8e}.footer p{font:11px Arial,sans-serif;letter-spacing:.2em}.music{position:fixed;right:15px;bottom:15px;z-index:8;background:#b89a63;color:#152443;border:0;border-radius:30px;padding:12px 16px;font:11px Arial,sans-serif;letter-spacing:.1em}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){.days{grid-template-columns:1fr}.day{min-height:unset}.envelope{height:230px}.section{padding:70px 20px}.ticker{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>✦ A CELEBRATION OF LOVE & FAMILY ✦ STARK & SNORLAX · 01 JUNE 2027 ✦ A CELEBRATION OF LOVE & FAMILY ✦ STARK & SNORLAX · 01 JUNE 2027 ✦ </span></div>
+<header class="hero">
+ <div class="envelope-wrap">
+  <div class="eyebrow">A special invitation awaits</div>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+   <div class="env-back"></div><div class="names">STARK <span style="font-size:.7em"> & </span> SNORLAX</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">✦</div>
+  </div>
+  <div class="hint" id="hint">Tap the envelope to open</div>
+ </div>
+</header>
+<section class="intro">
+ <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
+ <div class="date">01 · JUNE · 2027</div>
+ <h1>With joy in our hearts</h1>
+ <p>We invite you to join us as we begin our forever.</p>
+ <div class="ornament">❧</div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">Three days of celebration</div><h2>Save the dates</h2>
+ <div class="days">
+  <article class="day"><small>DAY ONE · 31 MAY 2027</small><h3>The Celebrations</h3><p>Event details and timings will be added here.</p></article>
+  <article class="day"><small>DAY TWO · 01 JUNE 2027</small><h3>The Wedding</h3><p>Join us for the main celebration. Venue and schedule to follow.</p></article>
+  <article class="day"><small>DAY THREE · 02 JUNE 2027</small><h3>The Afterglow</h3><p>More moments together. Event details to follow.</p></article>
+ </div>
+ <div class="art">
+  <div class="eyebrow">Together, in every chapter</div>
+  <div class="couple" aria-label="Stylized illustration of a couple"><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person two"><div class="hair"></div><div class="head"></div><div class="body"></div></div></div>
+  <p style="font-size:13px;color:#e6d6b7">A shared story, dressed for every celebration.</p>
+ </div>
+</section>
+<footer class="footer"><div class="ornament">✦ ❧ ✦</div><h2 style="font-weight:400">STARK & SNORLAX</h2><p>01 JUNE 2027 · DETAILS TO FOLLOW</p></footer>
+
+<script>
+const env=document.getElementById('envelope'),hint=document.getElementById('hint');
+function openInvite(){env.classList.add('opened');hint.textContent='Your invitation awaits below';setTimeout(()=>document.querySelector('.intro').scrollIntoView({behavior:'smooth'}),550)}
+env.addEventListener('click',openInvite);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+</script>
+</body></html>
