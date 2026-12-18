@@ -32,11 +32,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05}
 .env{all:unset;cursor:pointer;position:relative;width:min(84vw,380px);aspect-ratio:3/2;display:block;perspective:900px}
 .env:focus-visible{outline:3px solid var(--saffron);outline-offset:10px}
 .env .back{position:absolute;inset:0;background:#7a1429;border:1px solid rgba(243,217,143,.7);border-radius:4px}
-.env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:6%;background:var(--cream);border-radius:2px;display:grid;place-items:center;color:var(--wine);font-family:var(--serif);font-style:italic;font-size:1.15rem;transition:transform .9s cubic-bezier(.6,0,.2,1) .35s}
-.env .front{position:absolute;inset:0;border-radius:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200L150 116M300 200L150 116' stroke='%23f3d98f' stroke-opacity='.28' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat,#8d1830;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:6%;z-index:2;background:var(--cream);border-radius:2px;display:grid;place-items:center;color:var(--wine);font-family:var(--serif);font-style:italic;font-size:1.15rem;transition:transform .9s cubic-bezier(.6,0,.2,1) .35s}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:4px;transition:transform .75s cubic-bezier(.6,0,.2,1) .25s,opacity .45s ease .55s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200L150 116M300 200L150 116' stroke='%23f3d98f' stroke-opacity='.28' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat,#8d1830;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
 .env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:#a82039;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease,z-index 0s .3s;z-index:3}
 .env .seal{position:absolute;left:50%;top:58%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,var(--goldlt),var(--gold) 60%,#9b7418);color:var(--wine);display:grid;place-items:center;font-family:var(--gu);font-weight:600;font-size:1.4rem;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:opacity .3s}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .front{transform:translateY(105%);opacity:0}
 .env.open .seal{opacity:0}
 .env.open .letter{transform:translateY(-34%) scale(1.04)}
 .hint{margin:0;color:var(--goldlt);font-size:1rem}
@@ -90,7 +91,7 @@ h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:16px}
 .sched button.tag:hover{background:rgba(243,217,143,.26)}
 .sched button.tag::after{content:" ›"}
 .sched .tag+h3{margin-top:22px}
-.kv{position:fixed;inset:0;z-index:40;display:none;padding:16px;background:rgba(40,5,14,.8);overflow-y:auto}
+.kv{position:fixed;inset:0;z-index:50;display:none;padding:16px;background:rgba(40,5,14,.8);overflow-y:auto}
 .kv.open{display:flex}
 .kcard{position:relative;width:min(100%,420px);margin:auto;padding:68px 28px 32px;text-align:center;background:var(--cream);color:var(--wine);border:2px solid var(--gold);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 7px var(--cream),inset 0 0 0 8px rgba(217,169,59,.7);animation:kin .5s cubic-bezier(.2,.8,.2,1)}
 .kcard::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='50'%3E%3Cpath d='M0 3H40' stroke='%23d9a93b' stroke-width='2'/%3E%3Cpath d='M20 7C32 19 32 36 20 48C8 36 8 19 20 7Z' fill='%233f8f5b'/%3E%3Ccircle cx='20' cy='7' r='3.6' fill='%23e8871e'/%3E%3C/svg%3E") repeat-x top center/26px 33px}
@@ -266,6 +267,12 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
 
   <footer><b>Stark & Snorlax</b>1 June 2027 · The Udaibagh Resort, Debari</footer>
 
+  <button class="music" id="music" aria-pressed="false">♪ Sound off</button>
+  <nav class="bar" id="bar" aria-label="Quick links">
+    <a href="#dates">Dates</a><a href="#faq">Questions</a><a href="#rsvp" class="p">RSVP</a>
+  </nav>
+</div>
+
   <div class="kv" id="kv" role="dialog" aria-modal="true" aria-labelledby="kt">
     <div class="kcard">
       <button class="kx" id="kx" aria-label="Close">×</button>
@@ -277,11 +284,6 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
       <p class="knote">Your presence will make our celebration complete.</p>
     </div>
   </div>
-  <button class="music" id="music" aria-pressed="false">♪ Sound off</button>
-  <nav class="bar" id="bar" aria-label="Quick links">
-    <a href="#dates">Dates</a><a href="#faq">Questions</a><a href="#rsvp" class="p">RSVP</a>
-  </nav>
-</div>
 
 <script>
 (function(){
@@ -356,8 +358,13 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
   kv.addEventListener('click',function(e){if(e.target===kv)closeEv()});
   document.addEventListener('keydown',function(e){
     if(!kv.classList.contains('open'))return;
-    if(e.key==='Escape')closeEv();
-    if(e.key==='Tab'){e.preventDefault();kx.focus()}
+    if(e.key==='Escape'){closeEv();return}
+    if(e.key==='Tab'){
+      var focusable=kv.querySelectorAll('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])');
+      var first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
   });
   /* cinematic: envelope tilt, gold dust, flipping countdown */
   if(!reduce){
@@ -366,6 +373,11 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
       env.style.setProperty('--ry',((e.clientX/innerWidth-.5)*22)+'deg');
       env.style.setProperty('--rx',(-(e.clientY/innerHeight-.5)*16)+'deg');
       env.classList.add('ptr');
+    });
+    intro.addEventListener('pointerleave',function(){
+      env.classList.remove('ptr');
+      env.style.setProperty('--ry','0deg');
+      env.style.setProperty('--rx','0deg');
     });
     var du=document.createElement('div');du.className='dust';du.setAttribute('aria-hidden','true');
     for(var j=0;j<26;j++){var d=document.createElement('b');
