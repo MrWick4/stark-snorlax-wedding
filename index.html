@@ -115,9 +115,37 @@ h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:16px}
 .venue-card p{margin:0 auto;color:var(--muted);line-height:1.7;max-width:48ch}
 .venue-link{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid var(--gold);background:var(--wine);color:var(--pale);text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
 .venue-link:hover{transform:translateY(-2px);background:var(--red)}
+.dress{text-align:center}
+.dress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px;text-align:left}
+.dress-card{padding:24px 22px;border:1px solid rgba(217,169,59,.55);background:rgba(255,255,255,.055);border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.dress-card .dress-date{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.dress-card h3{font-size:1.45rem;margin:8px 0 10px;color:#fff}
+.dress-card p{margin:0;color:var(--pale);font-size:.96rem;line-height:1.6}
+.dress-card .palette{display:flex;gap:7px;margin-top:17px;align-items:center}
+.dress-card .swatch{width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.dress-note{margin:24px auto 0;color:var(--pale);font-size:.92rem;max-width:52ch}
 .rsvp{text-align:center}
 .rsvp .lead{margin:0 auto}
-.soon{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:99px;background:var(--gold);color:var(--wine);font-weight:600}
+.rsvp-card{max-width:620px;margin:34px auto 0;padding:30px 26px;text-align:left;background:var(--cream);color:var(--wine);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--cream),inset 0 0 0 7px rgba(217,169,59,.55)}
+.rsvp-intro{text-align:center;margin:0 0 22px;color:var(--muted)}
+.rsvp-deadline{display:inline-block;margin:0 auto 24px;padding:8px 16px;border:1px solid rgba(217,169,59,.8);color:var(--red);font-weight:700;letter-spacing:.03em}
+.rsvp-label{display:block;margin:14px 0 7px;font-weight:700;color:var(--wine)}
+.rsvp-input,.rsvp-select,.rsvp-textarea{width:100%;min-height:48px;padding:12px 13px;border:1px solid #d9c4a8;border-radius:2px;background:#fffdf8;color:var(--ink);font:inherit}
+.rsvp-textarea{min-height:94px;resize:vertical}
+.rsvp-choice-row{display:flex;gap:12px;flex-wrap:wrap}
+.rsvp-choice{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d9c4a8;background:#fffdf8;cursor:pointer;flex:1;min-width:130px}
+.rsvp-choice input{accent-color:var(--red);width:17px;height:17px}
+.rsvp-extra{display:none;margin-top:22px;padding-top:20px;border-top:1px solid #e6d3b8}
+.rsvp-extra.visible{display:block;animation:fadeup .45s ease both}
+.rsvp-events{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.rsvp-event{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid #e4d4bd;background:#fffdf8;line-height:1.4}
+.rsvp-event input{margin-top:4px;accent-color:var(--red)}
+.rsvp-actions{display:flex;justify-content:center;margin-top:24px}
+.rsvp-submit{border:1px solid var(--gold);background:var(--wine);color:var(--goldlt);padding:13px 30px;font:600 1rem var(--sans);cursor:pointer;transition:background .2s,transform .2s}
+.rsvp-submit:hover{background:var(--red);transform:translateY(-2px)}
+.rsvp-status{min-height:24px;margin:16px 0 0;text-align:center;color:var(--red);font-size:.92rem}
+.rsvp-footnote{margin:18px 0 0;text-align:center;color:var(--pale);font-size:.88rem}
+@media(max-width:560px){.dress-grid{grid-template-columns:1fr}.rsvp-card{padding:26px 18px}.rsvp-events{grid-template-columns:1fr}}
 footer{background:var(--wine);color:var(--pale);text-align:center;padding:48px 24px;border-top:1px solid rgba(243,217,143,.35)}
 footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;color:#fff;font-size:1.7rem;margin-bottom:6px}
 
@@ -241,12 +269,85 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
     </div>
   </section>
 
+  <section class="dark dress" id="dress-code">
+    <div class="wrap">
+      <p class="k rv">A little celebration style</p>
+      <h2 class="rv d1">Dress to celebrate</h2>
+      <p class="lead rv d2">Four gatherings, four moods. Come dressed for the joy of each occasion.</p>
+      <div class="dress-grid">
+        <article class="dress-card rv">
+          <span class="dress-date">31 May · Morning</span>
+          <h3>Ganesh Pujan & Pithi</h3>
+          <p>Light, joyful festive wear. Yellow and saffron are especially welcome. Think simple kurtas, light sarees and easy festive outfits.</p>
+          <div class="palette" aria-label="Suggested colours"><i class="swatch" style="background:#f2c94c"></i><i class="swatch" style="background:#e8871e"></i><i class="swatch" style="background:#fff0c2"></i><i class="swatch" style="background:#c76b36"></i></div>
+        </article>
+        <article class="dress-card rv d1">
+          <span class="dress-date">31 May · Evening</span>
+          <h3>Garba Night</h3>
+          <p>Bring the colour and movement. Chaniya cholis, mirror-work, kediyu, festive kurtas and traditional Gujarati looks are perfect.</p>
+          <div class="palette" aria-label="Suggested colours"><i class="swatch" style="background:#d62872"></i><i class="swatch" style="background:#159c9a"></i><i class="swatch" style="background:#f0b323"></i><i class="swatch" style="background:#673ab7"></i></div>
+        </article>
+        <article class="dress-card rv d2">
+          <span class="dress-date">1 June · Wedding</span>
+          <h3>Royal Traditional</h3>
+          <p>Make it regal and celebratory. Sherwanis, bandhgalas, sarees, lehengas and elegant traditional Indian attire in rich festive colours.</p>
+          <div class="palette" aria-label="Suggested colours"><i class="swatch" style="background:#075b46"></i><i class="swatch" style="background:#7d1735"></i><i class="swatch" style="background:#173b70"></i><i class="swatch" style="background:#c89a32"></i></div>
+        </article>
+        <article class="dress-card rv d3">
+          <span class="dress-date">2 June · Evening</span>
+          <h3>Reception Glamour</h3>
+          <p>Formal, polished and a little glamorous. Suits, tuxedos, evening gowns, cocktail sarees and elevated Indo-western looks.</p>
+          <div class="palette" aria-label="Suggested colours"><i class="swatch" style="background:#171923"></i><i class="swatch" style="background:#c8b8a2"></i><i class="swatch" style="background:#7a263f"></i><i class="swatch" style="background:#b8a4cf"></i></div>
+        </article>
+      </div>
+      <p class="dress-note rv">These are joyful suggestions, not strict rules. Wear what makes you feel wonderful and comfortable.</p>
+    </div>
+  </section>
+
   <section class="dark rsvp" id="rsvp">
     <div class="wrap">
-      <p class="k rv">RSVP</p>
-      <h2 class="rv d1">We can’t wait to celebrate with you.</h2>
-      <p class="lead rv d2">Replies will open here once the details are ready.</p>
-      <span class="soon rv d3">RSVP opens soon</span>
+      <p class="k rv">Kindly reply</p>
+      <h2 class="rv d1">We saved you a seat.</h2>
+      <p class="lead rv d2">Will you be joining us to celebrate?</p>
+      <div class="rsvp-card rv d3">
+        <p class="rsvp-intro">A little note from you will help us make the celebrations wonderful.</p>
+        <div class="rsvp-deadline">Please reply by 1 April 2027</div>
+        <form id="rsvpForm" novalidate>
+          <label class="rsvp-label" for="guestName">Your full name</label>
+          <input class="rsvp-input" id="guestName" name="guestName" autocomplete="name" maxlength="100" placeholder="Enter your name" required>
+          <span class="rsvp-label" id="attendanceLabel">Will you be attending?</span>
+          <div class="rsvp-choice-row" role="radiogroup" aria-labelledby="attendanceLabel">
+            <label class="rsvp-choice"><input type="radio" name="attendance" value="yes" required> Joyfully accepts</label>
+            <label class="rsvp-choice"><input type="radio" name="attendance" value="no" required> Regretfully declines</label>
+          </div>
+          <div class="rsvp-extra" id="rsvpExtra" aria-hidden="true">
+            <label class="rsvp-label" for="guestCount">Total guests in your party (including you)</label>
+            <select class="rsvp-select" id="guestCount" name="guestCount">
+              <option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option>
+            </select>
+            <span class="rsvp-label">Which celebrations will you attend?</span>
+            <div class="rsvp-events">
+              <label class="rsvp-event"><input type="checkbox" name="events" value="Ganesh Pujan & Pithi"> <span>31 May<br>Ganesh Pujan & Pithi</span></label>
+              <label class="rsvp-event"><input type="checkbox" name="events" value="Garba Night"> <span>31 May<br>Garba Night</span></label>
+              <label class="rsvp-event"><input type="checkbox" name="events" value="Mangal Phera"> <span>1 June<br>Mangal Phera</span></label>
+              <label class="rsvp-event"><input type="checkbox" name="events" value="Reception"> <span>2 June<br>Reception</span></label>
+            </div>
+            <label class="rsvp-label" for="diet">Dietary preference</label>
+            <select class="rsvp-select" id="diet" name="diet">
+              <option value="No preference">No preference</option><option value="Vegetarian">Vegetarian</option><option value="Jain vegetarian">Jain vegetarian</option><option value="Non-vegetarian">Non-vegetarian</option><option value="Other / please contact me">Other / please contact me</option>
+            </select>
+          </div>
+          <div id="rsvpDeclineExtra" class="rsvp-extra" aria-hidden="true">
+            <label class="rsvp-label" for="declineMessage">Would you like to leave the couple a message? (optional)</label>
+            <textarea class="rsvp-textarea" id="declineMessage" name="declineMessage" maxlength="500" placeholder="Send your wishes..."></textarea>
+          </div>
+          <label class="rsvp-label" for="rsvpMessage">A message for the couple (optional)</label>
+          <textarea class="rsvp-textarea" id="rsvpMessage" name="message" maxlength="500" placeholder="Share a note or special request..."></textarea>
+          <div class="rsvp-actions"><button class="rsvp-submit" type="submit">Send RSVP</button></div>
+          <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="rsvp-footnote rv">We can’t wait to celebrate with you. ✦</p>
     </div>
   </section>
 
@@ -266,7 +367,7 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
 
   <button class="music" id="music" aria-pressed="false">♪ Sound off</button>
   <nav class="bar" id="bar" aria-label="Quick links">
-    <a href="#dates">Dates</a><a href="#venue">Venue</a><a href="#rsvp" class="p">RSVP</a>
+    <a href="#dates">Dates</a><a href="#dress-code">Dress</a><a href="#venue">Venue</a><a href="#rsvp" class="p">RSVP</a>
   </nav>
 </div>
 
@@ -363,6 +464,29 @@ footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:40
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
     }
   });
+  /* RSVP progressive disclosure. Connect a secure form endpoint before collecting live replies. */
+  var rsvpForm=document.getElementById('rsvpForm');
+  if(rsvpForm){
+    var rsvpExtra=document.getElementById('rsvpExtra'),declineExtra=document.getElementById('rsvpDeclineExtra'),rsvpStatus=document.getElementById('rsvpStatus');
+    rsvpForm.querySelectorAll('input[name="attendance"]').forEach(function(choice){
+      choice.addEventListener('change',function(){
+        var yes=choice.value==='yes'&&choice.checked;
+        var no=choice.value==='no'&&choice.checked;
+        rsvpExtra.classList.toggle('visible',yes);rsvpExtra.setAttribute('aria-hidden',String(!yes));
+        declineExtra.classList.toggle('visible',no);declineExtra.setAttribute('aria-hidden',String(!no));
+        rsvpStatus.textContent='';
+      });
+    });
+    rsvpForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=document.getElementById('guestName').value.trim();
+      var attendance=rsvpForm.querySelector('input[name="attendance"]:checked');
+      if(!name){rsvpStatus.textContent='Please enter your name.';document.getElementById('guestName').focus();return;}
+      if(!attendance){rsvpStatus.textContent='Please let us know whether you can attend.';return;}
+      if(attendance.value==='yes'&&!rsvpForm.querySelector('input[name="events"]:checked')){rsvpStatus.textContent='Please select at least one celebration.';return;}
+      rsvpStatus.textContent='The RSVP design is ready, but online response collection has not been connected yet. Please check back soon.';
+    });
+  }
   /* cinematic: envelope tilt, gold dust, flipping countdown */
   if(!reduce){
     intro.addEventListener('pointermove',function(e){
